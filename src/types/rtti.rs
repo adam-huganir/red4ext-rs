@@ -1421,7 +1421,7 @@ unsafe fn construct_function(
 /// Index of the first static handler slot; lower slots hold opcode handlers.
 const FIRST_STATIC_HANDLER_INDEX: u32 = 255;
 
-/// Mirrors the SDK's `CBaseFunction::RegisterStaticHandler`, returning the
+/// Mirrors the SDK's `CScriptNativeFunctionMap::RegisterGlobal`, returning the
 /// handler's registration index.
 ///
 /// Like the engine, this is not synchronized: call it only while RTTI types are
@@ -1429,10 +1429,10 @@ const FIRST_STATIC_HANDLER_INDEX: u32 = 255;
 unsafe fn register_static_handler(handler: VoidPtr) -> u32 {
     unsafe {
         let count = ptr::with_exposed_provenance_mut::<u32>(crate::addr_from_hash!(
-            CBaseFunction_RegisteredHandlerCount
+            CScriptNativeFunctionMap_NextFunctionIndex
         ));
         let handlers = ptr::with_exposed_provenance_mut::<VoidPtr>(crate::addr_from_hash!(
-            CBaseFunction_StaticHandlers
+            CScriptNativeFunctionMap_NativeGlobals
         ));
         let index = FIRST_STATIC_HANDLER_INDEX + *count;
         *count += 1;
